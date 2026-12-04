@@ -19,19 +19,18 @@ public class Instalacion {
     private TipoInstalacion tipo;
     private boolean disponibilidad;
 
-    public Instalacion() {
-        this.nombreInstalacion = null;
-        this.tipo = null;
-        this.precioPorHora = 0.0;
-        this.disponibilidad = false;
-        numeroInstalaciones++;
+    public Instalacion(Instalacion original) {
+        this.nombreInstalacion = original.nombreInstalacion;
+        this.precioPorHora = original.precioPorHora;
+        this.tipo = original.tipo;
+        this.disponibilidad = original.disponibilidad;
     }
 
-    public Instalacion(String nombreInstalacion, TipoInstalacion tipo, double precioPorHora, boolean disponibilidad) {
+    public Instalacion(String nombreInstalacion, TipoInstalacion tipo, double precioPorHora) {
         this.nombreInstalacion = nombreInstalacion;
         this.tipo = tipo;
         this.precioPorHora = precioPorHora;
-        this.disponibilidad = disponibilidad;
+        this.disponibilidad = true;
         numeroInstalaciones++;
     }
 
@@ -70,14 +69,13 @@ public class Instalacion {
         return precioPorHora;
     }
 
-    public void setPrecioPorHora(double precioPorHora) {
+    public double setPrecioPorHora(double precioPorHora) {
         if (precioPorHora >= 0){
             this.precioPorHora = precioPorHora;
         } else {
-            System.out.println("No puedes poner precios negativos. Se establece a 0.");
-            this.precioPorHora = 0.0;
+            System.out.println("No puedes poner precios negativos.");
         }
-        
+        return this.precioPorHora;
     }
 
     public boolean isDisponibilidad() {

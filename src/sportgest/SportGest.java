@@ -15,12 +15,17 @@ public class SportGest {
      */
     public static void main(String[] args) {
 
-        Instalacion padel = new Instalacion("Pádel", TipoInstalacion.PADEL, 5.0, true);
-        Instalacion tenis = new Instalacion("Tenis", TipoInstalacion.TENIS, 4.5, false);
-        Instalacion futbol = new Instalacion("Fútbol", TipoInstalacion.FUTBOL, 6.75, true);
+        Instalacion padel = new Instalacion("Pádel", TipoInstalacion.PADEL, 5.0);
+        
+        Instalacion padel2 = new Instalacion(padel);
+        
+        Instalacion tenis = new Instalacion("Tenis", TipoInstalacion.TENIS, 4.5);
+        Instalacion futbol = new Instalacion("Fútbol", TipoInstalacion.FUTBOL, 6.75);
 
-        System.out.println(padel);
-
+        System.out.println(padel2);
+        
+        
+        
     }
 
 }
